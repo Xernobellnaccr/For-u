@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#194d9e"><title>لأجلك | إعداد وثائق الرياضيات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--ink:#172b4d;--muted:#718096;--line:#e6edf5;--bg:#f5f8fc;--blue:#245fc7;--blue2:#edf3ff;--green:#16845b;--orange:#95600d;--red:#b94f62}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1550px;margin:auto}
+.side{background:white;border-left:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:23px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#3777e2,#174995);color:white;display:grid;place-items:center;font-size:25px;font-weight:800}.brand b{font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:-4px}
+.nav-label{font-size:10px;color:#9aa7b8;padding:0 11px;margin-bottom:6px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;text-align:right;padding:10px 12px;border-radius:10px;color:#586a80;font-size:12px;display:flex;align-items:center;gap:10px}.nav button.active,.nav button:hover{background:var(--blue2);color:var(--blue);font-weight:700}.nav i{font-style:normal;width:20px;text-align:center;font-size:16px}
+.side-note{margin-top:auto;background:#f3f7ff;border:1px solid #e0eaff;border-radius:13px;padding:12px;font-size:10px;line-height:1.9;color:#5c6f8c}
+main{padding:24px 28px 45px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.crumb{font-size:11px;color:var(--muted)}.user{display:flex;align-items:center;gap:8px;font-size:11px}.avatar{width:34px;height:34px;border-radius:50%;background:#e8efff;color:#245fc7;display:grid;place-items:center;font-weight:bold}
+.hero{background:linear-gradient(112deg,#174a9d,#3678e5);color:white;border-radius:17px;padding:22px 25px;display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.hero h1{font-size:21px;margin:0 0 5px}.hero p{font-size:11px;color:#e3edff;margin:0;line-height:1.9}.hero .math{font-size:54px;opacity:.22;direction:ltr}
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}.heading h2{margin:0 0 4px;font-size:20px}.sub{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.pill{font-size:9px;padding:5px 9px;border-radius:20px;background:#fff5df;color:var(--orange);border:1px solid #f0dfb8;white-space:nowrap}.pill.ok{background:#eaf7f0;color:var(--green);border-color:#cdebdc}.pill.off{background:#fff0f2;color:var(--red);border-color:#f4d7dd}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.home-card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:right;box-shadow:0 6px 22px #1d355708}.home-card:hover{border-color:#b8cdf2;transform:translateY(-1px)}.home-card strong{font-size:12px}.home-card p{font-size:10px;color:var(--muted);margin:4px 0 0}.icon{font-size:21px;margin-bottom:7px}
+.box{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 7px 23px #1d355708}.box h3{font-size:13px;margin:0}.box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.small-note{font-size:9px;color:var(--muted)}
+.builder{display:grid;grid-template-columns:minmax(320px,.83fr) minmax(400px,1.17fr);gap:15px;align-items:start}.left-stack{display:grid;gap:13px}.field{margin-bottom:11px}.field label{display:block;font-size:10px;font-weight:700;color:#52647d;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ef;border-radius:9px;padding:9px 10px;background:white;font-size:11px;color:var(--ink);outline:none}.field textarea{min-height:70px;resize:vertical;line-height:1.9}.field input:focus,.field select:focus,.field textarea:focus,.exercise textarea:focus{border-color:#8fb1ec;box-shadow:0 0 0 3px #245fc715}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.check{display:flex;align-items:center;gap:7px;font-size:10px;color:#586a80;margin:9px 0}.check input{accent-color:var(--blue)}
+.btn{border:0;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:700}.primary{background:var(--blue);color:white;box-shadow:0 5px 13px #245fc726}.secondary{background:#edf3ff;color:#245fc7}.neutral{background:#f1f4f8;color:#5d6e84}.danger{background:#fff0f2;color:#b94f62}.full{width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn-row .btn{flex:1}
+.warn{background:#fff9ec;border:1px solid #f0dfb8;color:#7d622d;border-radius:10px;padding:10px;font-size:9px;line-height:1.9;margin-top:10px}
+.info{background:#f1f6ff;border:1px solid #dae7fb;color:#4e6587;border-radius:10px;padding:10px;font-size:9px;line-height:1.9;margin-top:10px}
+.topic-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.topic-chip{border:1px solid #dfe8f6;background:#f6f9ff;color:#476486;border-radius:20px;padding:4px 8px;font-size:9px}
+.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 15px}.step{display:flex;align-items:center;gap:6px;color:#9aa7b8;font-size:9px}.step b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e9eef5}.step.current{color:var(--blue);font-weight:700}.step.current b{background:var(--blue);color:white}.line{height:1px;width:25px;background:#dfe6ef}
+.status{font-size:9px;color:var(--muted)}
+.curriculum-list{display:grid;gap:8px}.curriculum-source{padding:9px;border:1px solid var(--line);border-radius:10px;font-size:9px;line-height:1.7}.curriculum-source a{color:var(--blue);text-decoration:none}
+.topic-help{font-size:9px;color:#8c6a27;margin-top:5px}
+.editor-list{display:grid;gap:9px}.exercise-card{border:1px solid var(--line);border-radius:11px;padding:11px}.ex-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.ex-top b{font-size:10px}.ex-top small{font-size:9px;color:var(--muted)}.exercise textarea{width:100%;border:1px solid #dfe6ef;border-radius:8px;padding:8px;font-size:10px;line-height:1.9;min-height:87px;resize:vertical}.answer summary{font-size:9px;color:var(--blue);font-weight:700;cursor:pointer;margin:7px 0}.answer textarea{margin-top:6px;min-height:75px}.marks{width:65px;border:1px solid #dfe6ef;border-radius:7px;padding:5px;font-size:10px}
+.paper-wrap{background:#f6f8fb;border:1px solid #e7edf4;border-radius:11px;padding:12px;overflow:auto}.paper{background:white;max-width:760px;min-height:640px;margin:auto;padding:28px 32px;color:#202a38;font-family:Tahoma,Arial,sans-serif;box-shadow:0 3px 15px #23364c0a;line-height:1.9}.paper-head{text-align:center;border-bottom:2px solid #29384d;padding-bottom:12px}.paper-head h2{font-size:15px;margin:0 0 4px}.paper-head p{font-size:10px;margin:2px}.meta{display:flex;justify-content:space-between;gap:8px;font-size:9px;margin-top:10px;flex-wrap:wrap}.paper-title{text-align:center;font-weight:bold;font-size:14px;margin:15px 0}.paper p{font-size:10.5px;margin:6px 0;white-space:pre-wrap}.paper h3{font-size:12px;margin:14px 0 5px}.paper .page-break{border-top:2px dashed #aaa;margin:25px 0}.paper .answer-title{text-align:center;font-size:14px;font-weight:bold}.paper .foot{text-align:center;margin-top:20px;font-weight:bold;font-size:10px}
+.notice{font-size:9px;color:var(--muted);margin-top:9px;line-height:1.8}
+.warning-list{background:#fff6eb;border:1px solid #f2dfc5;border-radius:9px;padding:8px 11px;color:#8a5f24;font-size:9px;margin:10px 0}
+.saved-row{padding:10px 0;border-top:1px solid #eff2f6;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px}
+.toast{display:none;position:fixed;left:18px;bottom:18px;background:#17345e;color:#fff;padding:11px 15px;border-radius:10px;font-size:11px;z-index:9;box-shadow:0 8px 20px #102b4a30}
+.hidden{display:none!important}footer{text-align:center;color:#9aa6b4;font-size:9px;margin-top:23px}
+@media(max-width:1050px){.app{grid-template-columns:74px 1fr}.side{padding:17px 8px}.brand{justify-content:center;padding:0}.brand>div:last-child,.nav-label,.nav button span:not(i),.side-note{display:none}.nav button{justify-content:center;padding:12px 5px}.builder{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.side{height:61px;position:sticky;top:0;z-index:5;flex-direction:row;align-items:center;padding:8px 10px;border:0;border-bottom:1px solid var(--line);gap:12px}.brand{margin-left:auto}.brand>div:last-child{display:block}.brand b{font-size:17px}.brand small{font-size:8px}.logo{width:37px;height:37px}.side>div:nth-child(2),.side>div:nth-child(3){display:none}.main{padding:16px 11px 32px}.user>span{display:none}.hero{padding:17px}.hero .math{display:none}.cards{grid-template-columns:repeat(2,1fr)}.heading{flex-direction:column}.g3{grid-template-columns:1fr 1fr}.paper{padding:19px 15px}.meta{display:grid;grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.side,.top,.hero,.heading,.steps,.left-stack,.preview-top,.btn-row,footer,.toast{display:none!important}.app{display:block}.main{padding:0}.builder{display:block}.box{border:0;box-shadow:none;padding:0}.paper-wrap{border:0;padding:0;background:#fff}.paper{box-shadow:none;max-width:none;min-height:0;padding:12mm 14mm;width:100%}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">ل</div><div><b>لأجلك</b><small>مساعد أستاذ الرياضيات</small></div></div>
+ <div><div class="nav-label">مساحة العمل</div><nav class="nav">
+  <button class="active" id="navHome" onclick="goHome()"><i>⌂</i><span>الرئيسية</span></button>
+  <button id="navBuilder" onclick="startBuilder('فرض')"><i>▤</i><span>الفروض والاختبارات</span></button>
+  <button onclick="startBuilder('واجب منزلي')"><i>✎</i><span>الواجبات</span></button>
+  <button onclick="startBuilder('مذكرة درس')"><i>▣</i><span>المذكرات</span></button>
+  <button onclick="startBuilder('سلسلة تمارين')"><i>∑</i><span>بنك التمارين</span></button>
+ </nav></div>
+ <div><div class="nav-label">إدارة الوثائق</div><nav class="nav">
+  <button onclick="showSaved()"><i>▱</i><span>مسوداتي</span></button>
+ </nav></div>
+ <div class="side-note"><b>لأجلك — صُمم للأستاذ الجزائري</b><br>أنشئ مسودة، راجع الحلول والنقاط، ثم حرّر وثيقتك واطبعها.</div>
+</aside>
+<main class="main">
+ <div class="top"><div class="crumb">لأجلك / <span id="crumb">الرئيسية</span></div><div class="user"><span>مساحة أستاذ الرياضيات</span><div class="avatar">أ</div></div></div>
+ <section id="homeView">
+  <div class="hero"><div><h1>وقتك للتدريس… ودع إعداد الوثائق لأجلك</h1><p>محرر عربي لإعداد الفروض والاختبارات والواجبات.<br>توليد الذكاء الاصطناعي متاح عند إعداد مفتاح الخدمة على الخادم.</p></div><div class="math">∑ x²</div></div>
+  <div class="heading"><div><h2>ابدأ بوثيقتك</h2><p class="sub">اختر نوع الوثيقة التي تريد إعدادها.</p></div><span class="pill" id="homeAiStatus">جارٍ فحص الاتصال...</span></div>
+  <div class="cards">
+   <button class="home-card" onclick="startBuilder('فرض')"><div class="icon">📝</div><strong>إنشاء فرض</strong><p>موضوع مع تمارين وحلول وتوزيع نقاط.</p></button>
+   <button class="home-card" onclick="startBuilder('اختبار')"><div class="icon">📋</div><strong>إنشاء اختبار</strong><p>اختبار فصلي قابل للمراجعة والتصدير.</p></button>
+   <button class="home-card" onclick="startBuilder('واجب منزلي')"><div class="icon">✏️</div><strong>واجب منزلي</strong><p>أنشطة وتمارين للتدريب.</p></button>
+   <button class="home-card" onclick="startBuilder('مذكرة درس')"><div class="icon">📚</div><strong>إعداد مذكرة درس</strong><p>الأهداف والكفاءات ومراحل التعلم والتقويم.</p></button>
+   <button class="home-card" onclick="startBuilder('سلسلة تمارين')"><div class="icon">∑</div><strong>بنك / سلسلة تمارين</strong><p>تمارين مصنفة حسب المستوى والدرس مع الحلول.</p></button>
+  </div>
+  <div class="box" style="margin-top:15px"><div class="box-head"><h3>حالة المشروع</h3><span class="small-note">النسخة 0.3</span></div>
+   <div class="curriculum-list">
+    <div class="curriculum-source"><b>محرك الذكاء الاصطناعي:</b> <span id="homeApiText">يتم فحصه...</span></div>
+    <div class="curriculum-source"><b>قاعدة البرنامج:</b> هيكل مهيأ للمستويات الأربعة، والموضوعات الحالية مراجع مرشحة تحتاج مراجعة ملف PDF الأصلي قبل اعتمادها.</div>
+    <div class="curriculum-source"><b>التصدير:</b> طباعة / PDF من المتصفح، وملف DOCX حقيقي من الخادم.</div>
+   </div>
+  </div>
+ </section>
+
+ <section id="builderView" class="hidden">
+  <div class="heading"><div><h2 id="builderTitle">إنشاء فرض</h2><p class="sub">أدخل الدرس وحدد نطاقه. يمكنك لصق مقتطف التدرج لتوجيه التوليد بشكل أدق.</p></div><span class="pill off" id="apiStatus">الذكاء الاصطناعي غير متصل</span></div>
+  <div class="steps"><div class="step current" id="s1"><b>1</b> الإعداد</div><div class="line"></div><div class="step" id="s2"><b>2</b> تحرير التمارين</div><div class="line"></div><div class="step" id="s3"><b>3</b> المعاينة والتصدير</div></div>
+  <div class="builder">
+   <div class="left-stack">
+    <div class="box">
+     <div class="box-head"><h3>معلومات الوثيقة</h3><span class="small-note">كل الحقول قابلة للتعديل</span></div>
+     <div class="field"><label>نوع الوثيقة</label><select id="type" onchange="onTypeChange()"><option>فرض</option><option>اختبار</option><option>واجب منزلي</option><option>سلسلة تمارين</option><option>مذكرة درس</option></select></div>
+     <div class="g2">
+      <div class="field"><label>المستوى</label><select id="grade" onchange="loadTopics()"><option>الأولى متوسط</option><option>الثانية متوسط</option><option selected>الثالثة متوسط</option><option>الرابعة متوسط</option></select></div>
+      <div class="field"><label>الفصل</label><select id="term"><option>الفصل الأول</option><option selected>الفصل الثاني</option><option>الفصل الثالث</option></select></div>
+     </div>
+     <div class="field"><label>الميدان / المقطع</label><input id="segment" placeholder="اكتب الميدان أو المقطع إن كنت تعرفه"></div>
+     <div class="field"><label>الدرس المستهدف *</label><input id="lesson" value="الأعداد النسبية والمعادلات" placeholder="مثال: القوى ذات الأسس الصحيحة"></div>
+     <div class="field" id="lessonTypeWrap" style="display:none"><label>نوع الحصة</label><select id="lessonType"><option>درس جديد</option><option>تطبيق</option><option>إدماج</option><option>معالجة</option></select></div>
+     <div id="topicsBox" class="field"><label>موضوعات مرشحة للمستوى (للاسترشاد فقط)</label><div id="topicChips" class="topic-chips"></div><div id="topicHelp" class="topic-help">هذه قائمة استرشادية غير معتمدة تلقائياً.</div></div>
+     <div class="g3">
+      <div class="field"><label>الصعوبة</label><select id="difficulty"><option>سهل</option><option selected>متوسط</option><option>متقدم</option><option>متدرج</option></select></div>
+      <div class="field"><label>عدد التمارين</label><select id="count"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      <div class="field"><label>المدة</label><select id="duration"><option>30 دقيقة</option><option>45 دقيقة</option><option selected>ساعة واحدة</option><option>ساعة ونصف</option><option>ساعتان</option></select></div>
+     </div>
+     <div class="g2">
+      <div class="field"><label>العلامة الكلية</label><select id="totalMarks"><option>10</option><option selected>20</option></select></div>
+      <div class="field"><label>السنة الدراسية</label><input id="schoolYear" value="2026 / 2027"></div>
+     </div>
+     <div class="field"><label>مقتطف من التدرج أو الدرس (مهم للدقة)</label><textarea id="reference" placeholder="الصق هنا الموارد المعرفية أو فقرة من التدرج السنوي أو ملخص الدرس..."></textarea></div>
+     <div class="field"><label>توجيهات إضافية</label><textarea id="notes" placeholder="مثلاً: لا تتجاوز ما دُرس، أدرج وضعية إدماجية، اجعل السؤال الثالث استدلالياً..."></textarea></div>
+     <label class="check"><input id="answers" type="checkbox" checked> إرفاق الحل النموذجي</label>
+     <label class="check"><input id="rubric" type="checkbox" checked> إظهار توزيع النقاط</label>
+     <button class="btn primary full" id="aiBtn" onclick="generateAI()">✦ إنشاء بالذكاء الاصطناعي</button>
+     <div class="btn-row"><button class="btn secondary" onclick="generateDemo()">إنشاء مثال تجريبي محلي</button><button class="btn neutral" onclick="clearExercises()">مسح التمارين</button></div>
+     <div class="warn">الموضوعات المرشحة ليست اعتماداً وزارياً. أفضل نتيجة تحصل عليها عندما تلصق مقتطفاً دقيقاً من التدرج أو تحدد ما تم تدريسه فعلياً.</div>
+    </div>
+    <div class="box">
+     <div class="box-head"><h3>مراجع المنهاج لهذا المستوى</h3><span class="small-note">مصادر تحتاج تحققاً</span></div>
+     <div id="sourceInfo" class="curriculum-list"><div class="small-note">جارٍ تحميل بيانات المراجع...</div></div>
+    </div>
+    <div class="box">
+     <div class="box-head"><h3>تحرير التمارين</h3><small class="small-note" id="countLabel">0 تمارين</small></div>
+     <div id="exerciseEditor" class="editor-list"><div class="small-note">أنشئ مسودة لتظهر التمارين هنا.</div></div>
+     <button class="btn secondary full" style="margin-top:10px" onclick="addExercise()">＋ إضافة تمرين</button>
+    </div>
+   </div>
+   <div class="box">
+    <div class="box-head preview-top"><h3>معاينة الوثيقة</h3><div class="status" id="genSource">لم يتم إنشاء وثيقة بعد</div></div>
+    <div id="warnings"></div>
+    <div class="paper-wrap"><article class="paper" id="paper"><p class="small-note" style="text-align:center;margin-top:180px">ستظهر الوثيقة بعد إنشاء المسودة أو المثال التجريبي.</p></article></div>
+    <div class="btn-row">
+     <button class="btn primary" onclick="window.print()">طباعة / حفظ PDF</button>
+     <button class="btn secondary" onclick="exportDocx()">تنزيل Word DOCX</button>
+     <button class="btn neutral" onclick="saveDraft()">حفظ المسودة</button>
+    </div>
+    <div class="notice">ملف Word الحقيقي ينشأ من الخادم ويدعم اتجاه العربية من اليمين إلى اليسار. صيغة المعادلات المعقدة تحتاج لاحقاً إلى محرر رياضي مخصص؛ راجع تنسيق الرموز داخل Word قبل الطباعة.</div>
+   </div>
+  </div>
+ </section>
+
+ <section id="savedView" class="hidden">
+  <div class="heading"><div><h2>مسوداتي المحفوظة</h2><p class="sub">تُحفظ المسودات محلياً في هذا المتصفح.</p></div><button class="btn secondary" onclick="goHome()">الرئيسية</button></div>
+  <div class="box" id="savedList"><div class="small-note">لا توجد مسودات بعد.</div></div>
+ </section>
+ <footer>لأجلك — النسخة 0.3 · المراجعة التربوية النهائية مسؤولية الأستاذ</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let aiReady=false, curriculumData=null, exercises=[], currentMeta=null, currentDoc=null, currentDraftId=null, generationKind="local", lessonPlan=null;
+const $=id=>document.getElementById(id);
+function toast(msg){let e=$("toast");e.textContent=msg;e.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.display="none",3200)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function line(s){return esc(s).replace(/\r?\n/g,"<br>")}
+function nav(id){document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(id)$(id).classList.add("active")}
+function view(id,label){["homeView","builderView","savedView"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");$("crumb").textContent=label;window.scrollTo({top:0,behavior:"smooth"})}
+function goHome(){view("homeView","الرئيسية");nav("navHome")}
+function startBuilder(kind="فرض",preserve=false){if(!preserve){exercises=[];currentMeta=null;currentDoc=null;currentDraftId=null;generationKind="local";}$("type").value=kind;$("builderTitle").textContent="إنشاء "+kind;view("builderView","محرر الوثائق");nav("navBuilder");loadTopics();if(!exercises.length)renderEditor()}
+function onTypeChange(){const isPlan=$("type").value==="مذكرة درس";$("lessonTypeWrap").style.display=isPlan?"block":"none";$("count").disabled=isPlan;$("totalMarks").disabled=isPlan;$("answers").disabled=isPlan;$("rubric").disabled=isPlan;}
+function formData(){return {type:$("type").value,grade:$("grade").value,term:$("term").value,segment:$("segment").value,lesson:$("lesson").value.trim(),difficulty:$("difficulty").value,count:Number($("count").value),duration:$("duration").value,totalMarks:Number($("totalMarks").value),schoolYear:$("schoolYear").value,notes:$("notes").value,teacherReference:$("reference").value,includeAnswers:$("answers").checked,includeRubric:$("rubric").checked,lessonType:$("lessonType")?.value||"درس جديد"}}
+function setStatus(ok,model){aiReady=ok;$("apiStatus").textContent=ok?"الذكاء الاصطناعي متصل":"الذكاء الاصطناعي غير متصل";$("apiStatus").className="pill "+(ok?"ok":"off");$("homeAiStatus").textContent=ok?"محرك الذكاء الاصطناعي جاهز":"يلزم إعداد مفتاح API";$("homeAiStatus").className="pill "+(ok?"ok":"off");$("homeApiText").textContent=ok?`متصل بالنموذج ${model||""}`:"غير متصل. يلزم إعداد OPENAI_API_KEY على الخادم.";$("aiBtn").disabled=!ok}
+async function checkHealth(){try{let r=await fetch("/api/health");let d=await r.json();setStatus(Boolean(d.aiConfigured),d.model)}catch{setStatus(false)}}
+async function loadCurriculum(){try{let r=await fetch("/api/curriculum");if(!r.ok)throw Error();curriculumData=await r.json();loadTopics()}catch{$("topicChips").innerHTML="";$("topicHelp").textContent="تعذر تحميل قاعدة الموضوعات الاسترشادية."}}
+function loadTopics(){if(!curriculumData)return;let grade=$("grade").value,entry=curriculumData.levels.find(x=>x.label===grade);if(!entry)return;$("topicChips").innerHTML=entry.candidateTopics.map(t=>`<button class="topic-chip" onclick="chooseTopic('${esc(t).replace(/'/g,"&#39;")}')">${esc(t)}</button>`).join("");$("topicHelp").textContent="موضوعات مرشحة من مرجع تربوي مستقل؛ اضغط على موضوع لنسخه إلى حقل الدرس، ثم راجع التدرج الذي تعتمد عليه.";$("sourceInfo").innerHTML=`<div class="curriculum-source"><b>حالة التدرج 2026–2027:</b> يحتاج مراجعة PDF الأصلي قبل الاعتماد.<br><a target="_blank" rel="noopener" href="${esc(entry.annualProgression.url)}">فتح صفحة التدرج السنوي</a><br><span>${esc(entry.annualProgression.warning)}</span></div><div class="curriculum-source"><b>مصدر الموضوعات المرشحة:</b> ملخص تعليمي مستقل، وليس منشوراً وزارياً.<br><a target="_blank" rel="noopener" href="${esc(entry.annualProgression.url)}">مرجع التدرج للمستوى</a> · <a target="_blank" rel="noopener" href="${esc(entry.topicSource)}">ملخص موضوعات المستويات</a></div>`}
+function chooseTopic(t){$("lesson").value=t;toast("تم وضع الموضوع في حقل الدرس.")}
+function distribute(n,total){let b=Math.floor(total/n),r=total-b*n;return Array.from({length:n},(_,i)=>b+(i<r?1:0))}
+function generateDemo(){let d=formData();if(!d.lesson){toast("أدخل اسم الدرس أولاً.");return}currentMeta=d;if(d.type==="مذكرة درس"){lessonPlan={generalObjective:"أن يوظف المتعلم مكتسباته لفهم "+d.lesson+" واستعمالها في وضعيات بسيطة.",competencies:["حل وضعيات مرتبطة بالتعلمات المستهدفة","تفسير خطوات الحل واستعمال لغة رياضية سليمة"],prerequisites:["استحضار التعلمات القبلية ذات الصلة"],materials:["السبورة","الكتاب المدرسي","أدوات الهندسة عند الحاجة"],phases:[{phaseName:"وضعية الانطلاق",duration:"5 دقائق",teacherActivity:"يعرض الأستاذ وضعية قصيرة مرتبطة بالدرس ويطرح أسئلة تشخيصية.",learnerActivity:"يلاحظ المتعلم المعطيات ويقترح أفكاراً أولية.",learningTrace:"تدوين المعطيات والمطلوب.",assessment:"أسئلة شفوية سريعة للتحقق من المكتسبات."},{phaseName:"بناء التعلمات",duration:"20 دقيقة",teacherActivity:"يوجه الأستاذ بناء المفهوم ويطلب تبرير الخطوات.",learnerActivity:"ينجز المتعلم النشاط ويناقش الحلول.",learningTrace:"تدوين القاعدة أو الخاصية الأساسية مع مثال.",assessment:"ملاحظة طريقة الإنجاز وصحة التبرير."},{phaseName:"استثمار التعلمات",duration:"15 دقيقة",teacherActivity:"يقترح تمارين تطبيقية متدرجة.",learnerActivity:"يحل المتعلم التمارين فردياً أو في مجموعات.",learningTrace:"حل مثال تطبيقي منظم.",assessment:"تصحيح جماعي أو فردي."},{phaseName:"التقويم والمعالجة",duration:"5 دقائق",teacherActivity:"يعرض سؤالاً قصيراً لتحديد مواطن التعثر.",learnerActivity:"يجيب المتعلم ويصحح أخطاءه.",learningTrace:"خلاصة التعلمات.",assessment:"تحديد المتعلمين الذين يحتاجون إلى دعم."}],differentiation:"تقديم مساعدة تدريجية للمتعثرين وتمارين إثرائية للمتعلمين المتقدمين.",homework:"إنجاز تمرين تطبيقي من اختيار الأستاذ.",teacherNotes:"مثال محلي فقط، يجب مواءمته مع التدرج الفعلي."};exercises=[];currentDoc={documentTitle:"مذكرة درس: "+d.lesson,instructions:"مذكرة تعليمية تجريبية"};generationKind="demo";renderPaper();renderEditor();toast("تم إنشاء نموذج مذكرة محلي.")}
+else {lessonPlan=null;let marks=distribute(d.count,d.totalMarks),templates=[{q:"احسب ما يلي مع توضيح مراحل الحل:\nA = (−8) + 13 − 4\nB = 5 × (−3) + 22",s:"A = −8 + 13 − 4 = 1\nB = 5 × (−3) + 22 = 7\nإذن A < B."},{q:"حل المعادلة التالية وتحقق من الحل:\n3x − 7 = 11",s:"3x − 7 = 11\n3x = 18\nx = 6\nالتحقق: 3×6 − 7 = 11."},{q:"وضعية تطبيقية: صغ مسألة من واقع الحياة تستعمل فيها تعلمات الدرس، ثم أجب عن سؤالين.",s:"يحدد الأستاذ معطيات الوضعية ويعتمد الحل بعد التحقق."},{q:"أجب عن سؤال يتطلب تبرير النتيجة وتوضيح خطوات الاستدلال.",s:"يكتب الحل خطوة بخطوة مع تبرير كل انتقال."},{q:"أنجز نشاطاً قصيراً يوظف التعلمات المستهدفة ثم تحقق من النتيجة.",s:"يُراجع الأستاذ المعطيات والنتيجة قبل الاعتماد."}];exercises=Array.from({length:d.count},(_,i)=>({id:Date.now()+i,title:"التمرين "+(i+1),prompt:templates[i%templates.length].q,solution:templates[i%templates.length].s,points:marks[i],skills:["توظيف التعلمات"],markingGuide:[{criterion:"سلامة المنهجية والنتيجة",points:marks[i]}]}));currentDoc={documentTitle:d.type+" — "+d.term,instructions:"أجب عن جميع الأسئلة مع تبرير خطوات الحل.",solutionNotes:"مثال محلي توضيحي."};generationKind="demo";renderAll();toast("تم إنشاء مثال محلي للتجربة فقط.")}}
+async function generateAI(){let d=formData();if(!d.lesson){toast("أدخل الدرس المستهدف أولاً.");return}if(!aiReady){toast("محرك الذكاء الاصطناعي غير متصل. اضبط مفتاح المزود على الخادم.");return}$("aiBtn").disabled=true;$("aiBtn").textContent="جارٍ إنشاء الوثيقة...";try{
+ if(d.type==="مذكرة درس"){let r=await fetch("/api/generate/lesson-plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({grade:d.grade,term:d.term,segment:d.segment,lesson:d.lesson,duration:d.duration,lessonType:d.lessonType,teacherReference:d.teacherReference,notes:d.notes})});let out=await r.json();if(!r.ok)throw Error(out.error||"فشل التوليد");lessonPlan=out.lessonPlan;exercises=[];currentMeta=d;currentDoc={documentTitle:"مذكرة درس: "+d.lesson,instructions:"مذكرة تعليمية"};generationKind="ai";renderPaper([],out.curriculumNote||"");renderEditor();toast("اكتملت المذكرة. راجع جميع مراحلها قبل اعتمادها.")
+ } else {lessonPlan=null;let r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:d.type,grade:d.grade,term:d.term,segment:d.segment,lesson:d.lesson,difficulty:d.difficulty,count:d.count,duration:d.duration,totalMarks:d.totalMarks,schoolYear:d.schoolYear,notes:d.notes,teacherReference:d.teacherReference})});let out=await r.json();if(!r.ok)throw Error(out.error||"فشل التوليد");currentDoc=out.document;currentMeta=d;exercises=out.document.exercises.map((x,i)=>({...x,id:Date.now()+i,prompt:x.prompt,solution:x.solution,points:x.points}));generationKind="ai";renderAll(out.warnings||[],out.curriculumNote||"");toast("اكتملت المسودة. راجع كل سؤال وحل قبل الاستخدام.")}}
+catch(e){toast(e.message||"تعذر الاتصال بالمزود.")}finally{$("aiBtn").disabled=!aiReady;$("aiBtn").textContent="✦ إنشاء بالذكاء الاصطناعي"}}
+function renderAll(warnings=[],currNote=""){renderEditor();renderPaper(warnings,currNote)}
+function renderEditor(){$("countLabel").textContent=exercises.length+" تمارين";if(!exercises.length){$("exerciseEditor").innerHTML='<div class="small-note">أنشئ مسودة لتظهر التمارين هنا.</div>';return}$("exerciseEditor").innerHTML=exercises.map((e,i)=>`<div class="exercise-card"><div class="ex-top"><b>${esc(e.title||"التمرين "+(i+1))}</b><small>التمرين ${i+1}</small></div><div class="field"><label>نص السؤال</label><textarea oninput="updateEx(${e.id},'prompt',this.value)">${esc(e.prompt)}</textarea></div><div class="g2"><div class="field"><label>النقاط</label><input class="marks" type="number" min="0" max="20" value="${Number(e.points)||0}" onchange="updateEx(${e.id},'points',this.value)"></div><div class="field"><label>عنوان التمرين</label><input value="${esc(e.title||"")}" onchange="updateEx(${e.id},'title',this.value)"></div></div><details class="answer"><summary>تحرير الحل النموذجي</summary><textarea oninput="updateEx(${e.id},'solution',this.value)">${esc(e.solution)}</textarea>${Array.isArray(e.markingGuide)?`<div class="small-note" style="margin-top:6px">سلم التنقيط: ${e.markingGuide.map(m=>esc(m.criterion)+" ("+Number(m.points)+" ن)").join("؛ ")}</div>`:""}</details><div class="btn-row"><button class="btn neutral" onclick="moveEx(${e.id},-1)">↑</button><button class="btn neutral" onclick="moveEx(${e.id},1)">↓</button><button class="btn danger" onclick="removeEx(${e.id})">حذف التمرين</button></div></div>`).join("")}
+let deb;
+function updateEx(id,key,value){let e=exercises.find(x=>x.id===id);if(!e)return;e[key]=key==="points"?Math.max(0,Number(value)||0):value;clearTimeout(deb);deb=setTimeout(()=>renderPaper(),250)}
+function addExercise(){exercises.push({id:Date.now(),title:"التمرين "+(exercises.length+1),prompt:"اكتب نص السؤال هنا...",solution:"اكتب الحل النموذجي هنا...",points:0,skills:[],markingGuide:[]});renderAll()}
+function removeEx(id){exercises=exercises.filter(x=>x.id!==id);renderAll()}
+function moveEx(id,delta){let i=exercises.findIndex(x=>x.id===id),j=i+delta;if(j<0||j>=exercises.length)return;[exercises[i],exercises[j]]=[exercises[j],exercises[i]];renderAll()}
+function clearExercises(){exercises=[];currentDoc=null;generationKind="local";renderAll();toast("تم مسح التمارين.")}
+function renderPaper(warnings=[],currNote=""){let d=currentMeta||formData(),title=currentDoc?.documentTitle||d.type+" — "+d.term;
+ if(d.type==="مذكرة درس"&&lessonPlan){let p=lessonPlan;$("paper").innerHTML=`<header class="paper-head"><h2>الجمهورية الجزائرية الديمقراطية الشعبية</h2><p>وزارة التربية الوطنية — مادة الرياضيات</p><div class="meta"><span>المستوى: ${esc(d.grade)}</span><span>السنة: ${esc(d.schoolYear)}</span><span>${esc(d.term)}</span></div></header><div class="paper-title">${esc(title)}</div><p><b>الدرس:</b> ${esc(d.lesson)}</p><h3>الهدف العام</h3><p>${line(p.generalObjective)}</p><h3>الكفاءات المستهدفة</h3><p>${p.competencies.map(esc).join(" — ")}</p><h3>المكتسبات القبلية</h3><p>${p.prerequisites.map(esc).join(" — ")}</p><h3>الوسائل التعليمية</h3><p>${p.materials.map(esc).join(" — ")}</p><h3>سيرورة الدرس</h3>${p.phases.map(ph=>`<h3>${esc(ph.phaseName)} — ${esc(ph.duration)}</h3><p><b>نشاط الأستاذ:</b> ${line(ph.teacherActivity)}</p><p><b>نشاط المتعلم:</b> ${line(ph.learnerActivity)}</p><p><b>الأثر الكتابي:</b> ${line(ph.learningTrace)}</p><p><b>التقويم:</b> ${line(ph.assessment)}</p>`).join("")}<h3>تفريد التعلم والمعالجة</h3><p>${line(p.differentiation)}</p><h3>العمل المنزلي</h3><p>${line(p.homework)}</p><p class="foot">مذكرة مقترحة قابلة للتعديل — راجعها قبل اعتمادها</p>`}
+ else {let qs=exercises.map((e,i)=>`<section><h3>${esc(e.title||"التمرين "+(i+1))} ${d.includeRubric?`(${Number(e.points)||0} نقاط)`:""}</h3><p>${line(e.prompt)}</p></section>`).join("");let answers=d.includeAnswers?`<div class="page-break"></div><div class="answer-title">الحل النموذجي</div>${exercises.map((e,i)=>`<section><h3>${esc(e.title||"التمرين "+(i+1))}</h3><p>${line(e.solution)}</p></section>`).join("")}`:"";$("paper").innerHTML=`<header class="paper-head"><h2>الجمهورية الجزائرية الديمقراطية الشعبية</h2><p>وزارة التربية الوطنية — مادة الرياضيات</p><div class="meta"><span>المستوى: ${esc(d.grade)}</span><span>السنة الدراسية: ${esc(d.schoolYear)}</span><span>${esc(d.term)}</span></div></header><div class="paper-title">${esc(title)}</div><div class="meta"><span>الميدان: ${esc(d.segment||"........................")}</span><span>المدة: ${esc(d.duration)}</span><span>العلامة: ${d.totalMarks}/20</span></div><p><b>الدرس:</b> ${esc(d.lesson)}</p><p>${line(currentDoc?.instructions||"أجب عن جميع الأسئلة مع تبرير خطوات الحل.")}</p>${qs}<p><b>مجموع النقاط الحالي: ${exercises.reduce((a,e)=>a+(Number(e.points)||0),0)}/${d.totalMarks}</b></p><p class="foot">بالتوفيق والنجاح</p>${answers}`}
+ $("warnings").innerHTML=(warnings.length?`<div class="warning-list">${warnings.map(x=>"• "+esc(x)).join("<br>")}</div>`:"")+(currNote?`<div class="info">${esc(currNote)}</div>`:"");$("genSource").textContent=generationKind==="ai"?"مسودة مولدة بالذكاء الاصطناعي — تحتاج مراجعة":generationKind==="demo"?"مثال محلي توضيحي":"معاينة";$("s1").classList.remove("current");$("s2").classList.add("current");$("s3").classList.add("current")}
+async function exportDocx(){if(!exercises.length&&!(currentMeta?.type==="مذكرة درس"&&lessonPlan)){toast("أنشئ وثيقة أولاً.");return}let d=currentMeta||formData(),doc=currentDoc||{documentTitle:d.type+" — "+d.term,instructions:""};let payload={data:{type:d.type,grade:d.grade,term:d.term,lesson:d.lesson,segment:d.segment,duration:d.duration,schoolYear:d.schoolYear,totalMarks:d.type==="مذكرة درس"?0:d.totalMarks,includeAnswers:d.includeAnswers,includeRubric:d.includeRubric},document:{documentTitle:doc.documentTitle||d.type,instructions:doc.instructions||"",exercises:exercises.map(e=>({title:e.title||"",prompt:e.prompt||"",solution:e.solution||"",points:Number(e.points)||0,markingGuide:e.markingGuide||[]})),...(lessonPlan?{lessonPlan}:{})}};try{let r=await fetch("/api/export/docx",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!r.ok){let er=await r.json();throw Error(er.error||"تعذر إنشاء Word")}let blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="laajlik-document.docx";a.click();URL.revokeObjectURL(url);toast("تم تنزيل ملف Word DOCX.")}catch(e){toast(e.message||"شغّل الخادم أولاً لإنتاج DOCX.")}}
+function saveDraft(){if(!exercises.length){toast("لا توجد تمارين لحفظها.");return}let d=currentMeta||formData(),item={id:currentDraftId||Date.now(),saved:new Date().toLocaleString("ar-DZ"),data:d,doc:currentDoc,exercises,generationKind};let arr=JSON.parse(localStorage.getItem("laajlik-v03")||"[]").filter(x=>x.id!==item.id);arr.unshift(item);localStorage.setItem("laajlik-v03",JSON.stringify(arr.slice(0,40)));currentDraftId=item.id;toast("تم حفظ المسودة على هذا الجهاز.")}
+function showSaved(){view("savedView","مسوداتي");nav(null);let arr=JSON.parse(localStorage.getItem("laajlik-v03")||"[]");$("savedList").innerHTML=arr.length?arr.map(x=>`<div class="saved-row"><span><b>${esc(x.data.type)} — ${esc(x.data.grade)}</b><br><span class="small-note">${esc(x.data.lesson)} · ${esc(x.saved)}</span></span><span><button class="btn secondary" onclick="openSaved(${x.id})">فتح</button> <button class="btn danger" onclick="deleteSaved(${x.id})">حذف</button></span></div>`).join(""):'<div class="small-note">لا توجد مسودات بعد.</div>'}
+function openSaved(id){let x=JSON.parse(localStorage.getItem("laajlik-v03")||"[]").find(y=>y.id===id);if(!x)return;let d=x.data;Object.entries({type:d.type,grade:d.grade,term:d.term,segment:d.segment,lesson:d.lesson,difficulty:d.difficulty,count:String(d.count),duration:d.duration,totalMarks:String(d.totalMarks),schoolYear:d.schoolYear,notes:d.notes,reference:d.teacherReference,answers:d.includeAnswers,rubric:d.includeRubric}).forEach(([k,v])=>{let e=$(k);if(e)e.type==="checkbox"?e.checked=v:e.value=v});exercises=x.exercises||[];lessonPlan=x.lessonPlan||null;currentMeta=d;currentDoc=x.doc;generationKind=x.generationKind||"local";currentDraftId=id;startBuilder(d.type,true);renderAll()}
+function deleteSaved(id){localStorage.setItem("laajlik-v03",JSON.stringify(JSON.parse(localStorage.getItem("laajlik-v03")||"[]").filter(x=>x.id!==id)));showSaved();toast("حذفت المسودة.")}
+checkHealth();loadCurriculum();onTypeChange();
+</script>
+</body></html>
