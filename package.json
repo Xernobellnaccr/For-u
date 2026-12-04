@@ -1,0 +1,23 @@
+{
+  "name": "laajlik",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "لأجلك - محرر فروض ومذكرات وبنك تمارين مع خيارات ذكاء اصطناعي مجانية",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "@turbodocx/html-to-docx": "^1.24.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "zod": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
