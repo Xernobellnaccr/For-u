@@ -1,9 +1,9 @@
 {
   "name": "laajlik",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
-  "description": "لأجلك - محرر فروض ومذكرات وبنك تمارين مع خيارات ذكاء اصطناعي مجانية",
+  "description": "لأجلك - مساعد تربوي مبسط لإعداد مذكرات وفروض واختبارات الرياضيات للتعليم المتوسط في الجزائر",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
